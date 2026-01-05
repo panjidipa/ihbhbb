@@ -1,0 +1,197 @@
+/* Flappy BATUAI — styles.css */
+
+/* Reset + base */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 50%;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(160deg, #536484 0%, #858a9f 40%, #3a9a7a 75%, #2aa88f 100%);
+  background-image:
+    radial-gradient(2px 2px at 20% 15%, rgba(255,255,255,0.35) 40%, transparent 41%),
+    radial-gradient(1.5px 1.5px at 70% 30%, rgba(255,255,255,0.25) 40%, transparent 41%),
+    radial-gradient(1.8px 1.8px at 40% 80%, rgba(255,255,255,0.3) 40%, transparent 41%);
+  color: #e9ecff;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Logo/title — tampil besar di awal */
+h1 {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 42px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #ffcc00 0%, #ffd84d 50%, #78b6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 12px rgba(0,0,0,0.6);
+  letter-spacing: 2px;
+  z-index: 30;
+  pointer-events: none;
+  animation: fadeIn 1.5s ease forwards, glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translate(-50%, -40px); }
+  100% { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes glowPulse {
+  0%   { text-shadow: 0 0 12px rgba(255,215,0,0.4); }
+  50%  { text-shadow: 0 0 28px rgba(255,215,0,1); }
+  100% { text-shadow: 0 0 12px rgba(255,215,0,0.4); }
+}
+
+/* Canvas styling */
+#gameCanvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(180deg, #78b6ff 0%, #6aa7f5 35%, #588de2 70%, #4b6fcc 100%);
+  border: none;
+  outline: none;
+}
+
+/* Tombol musik */
+#musicToggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(0,0,0,0.4);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 10;
+}
+#musicToggle:hover {
+  background: rgba(0,0,0,0.6);
+}
+
+/* Tombol start */
+#startBtn {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  animation: bounceIn 0.8s ease forwards;
+}
+#startBtn:hover {
+  background: #218838;
+}
+
+@keyframes bounceIn {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  60% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Game Over screen */
+.game-over {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  padding: 24px 32px;
+  border-radius: 12px;
+  text-align: center;
+  z-index: 25;
+  animation: fadeIn 0.6s ease-out;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+.game-over h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: #ffcc00;
+  text-shadow: 0 0 10px rgba(255,215,0,0.6);
+}
+.game-over p {
+  font-size: 20px;
+  margin: 6px 0;
+}
+.hidden {
+  display: none;
+}
+
+/* Score popup */
+.score-popup {
+  position: absolute;
+  left: 50%;
+  top: 100px;
+  transform: translateX(-50%);
+  font-size: 24px;
+  color: gold;
+  font-weight: bold;
+  animation: pop 0.8s ease-out forwards;
+  z-index: 10;
+}
+@keyframes pop {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -40px); }
+}
+
+/* Shake effect */
+@keyframes shake {
+  0% { transform: translate(0px, 0px); }
+  25% { transform: translate(4px, -4px); }
+  50% { transform: translate(-4px, 4px); }
+  75% { transform: translate(4px, 4px); }
+  100% { transform: translate(0px, 0px); }
+}
+canvas.shake { animation: shake 0.3s; }
+
+/* Footer */
+.footer {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  color: #cfd7ff;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0.85;
+  z-index: 10;
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 28px;
+  }
+  #musicToggle {
+    font-size: 14px;
+    padding: 5px 8px;
+  }
+  #startBtn {
+    font-size: 18px;
+    padding: 10px 20px;
+  }
+  .score-popup {
+    font-size: 20px;
+  }
+  .game-over h2 {
+    font-size: 26px;
+  }
+  .game-over p {
+    font-size: 16px;
+  }
+}
+  
